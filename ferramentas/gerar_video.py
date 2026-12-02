@@ -1,6 +1,6 @@
 """Gera um Short vertical (1080x1920, 30fps) de um produto do Achados do Litoral.
 Uso: python3 gerar_video.py produto.json saida.mp4  (prévia: --quadros [--zonas mostra a área coberta pelo YouTube])
-produto.json: {"nome","linha1","linha2","foto","preco","de","pix","nota","vendidos","detalhes":[...],"selo"}
+produto.json: {"nome","gancho","linha1","linha2","foto","preco","de","pix","nota","vendidos","detalhes":[...],"selo"}
 """
 import json, os, subprocess, sys, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -77,18 +77,31 @@ def principal(cfg, saida, so_quadros=False):
     selo_txt = cfg.get("selo", "BLACK FRIDAY")
     off = round((1 - cfg["preco"] / cfg["de"]) * 100) if cfg.get("de") else 0
     wrap = lambda s: [s]  # linhas já vêm separadas no json
+    gancho = cfg.get("gancho") or f"Só {brl(cfg['preco']).replace(',00', '')} no Mercado Livre!"
 
-    def c1(t, dur):  # gancho
-        im = fundo(t); d = ImageDraw.Draw(im); selo(d, t, selo_txt)
-        e = ease((t - .2) / .6)
-        cola(im, card, W / 2, 740, .5 + .28 * e)
+    def quebra(d, txt, font, maxw=SAFE_W):  # até 2 linhas
+        pal = txt.split(); linhas = [""]
+        for p in pal:
+            t2 = (linhas[-1] + " " + p).strip()
+            if d.textlength(t2, font=font) <= maxw or not linhas[-1]: linhas[-1] = t2
+            else: linhas.append(p)
+        if len(linhas) > 2: linhas = [linhas[0], " ".join(linhas[1:])]
+        return linhas
+
+    def c1(t, dur):  # gancho (texto já no 1º quadro)
+        im = fundo(t); d = ImageDraw.Draw(im)
+        e = ease((t - .1) / .5)
+        cola(im, card, W / 2, 760, .6 + .18 * e)
         if off:
-            a = ease((t - .7) / .3); r = int(125 * a)
+            a = ease((t - .5) / .3); r = int(115 * a)
             if r > 4:
-                d.ellipse((W / 2 + 250 - r, 450 - r, W / 2 + 250 + r, 450 + r), fill=DEAL)
-                ctext(d, 450 - 42, f"-{off}%", F(int(70 * a) or 1, "Black"), WHITE, x=W / 2 + 250, maxw=220)
-        a = ease((t - 1.0) / .4)
-        ctext(d, 1130 + (1 - a) * 60, "ACHADO DO DIA", F(104, "Black"), tuple(int(c * a + b * (1 - a)) for c, b in zip(WHITE, BG)))
+                d.ellipse((W / 2 + 260 - r, 520 - r, W / 2 + 260 + r, 520 + r), fill=DEAL)
+                ctext(d, 520 - 40, f"-{off}%", F(int(66 * a) or 1, "Black"), WHITE, x=W / 2 + 260, maxw=200)
+        fg = F(92, "Black"); linhas = quebra(d, gancho, fg)
+        for k, l in enumerate(linhas):
+            ctext(d, 120 + k * 108, l, fg, GOLD if k == len(linhas) - 1 else WHITE)
+        a = ease((t - .8) / .4)
+        if a > .02: ctext(d, 1130 + (1 - a) * 60, "ACHADINHO DO DIA", F(104, "Black"), tuple(int(c * a + b * (1 - a)) for c, b in zip(WHITE, BG)))
         rodape(d, 1300); return im.convert("RGB")
 
     def c2(t, dur):  # produto + nome
@@ -110,7 +123,7 @@ def principal(cfg, saida, so_quadros=False):
         ctext(d, 700, "Por que vale a pena", F(70, "Black"), WHITE)
         n = max(1, len(cfg["detalhes"])); passo = min(150, (SAFE_BOTTOM - 810) // n); alt = passo - 22
         for k, txt in enumerate(cfg["detalhes"]):
-            a = ease((t - .3 - k * .7) / .4); y = 810 + k * passo
+            a = ease((t - .3 - k * .6) / .4); y = 810 + k * passo
             if a <= 0: continue
             x0 = 160 + (1 - a) * -80; bw = 730  # caixa de x 160 a 890, longe dos botões
             d.rounded_rectangle((x0, y, x0 + bw, y + alt), 32, fill=SURF)
@@ -144,21 +157,27 @@ def principal(cfg, saida, so_quadros=False):
                 ctext(d, 1270, txt, F(52, "ExtraBold"), WHITE, maxw=SAFE_W - 70)
         rodape(d, 1385); return im.convert("RGB")
 
-    def c5(t, dur):  # chamada
+    def c5(t, dur):  # chamada final
         im = fundo(t + 18); d = ImageDraw.Draw(im)
-        cola(im, card, W / 2, 430, .46)
-        a = ease(t / .4)
-        ctext(d, 700, "Corre que o preço", F(84, "Black"), WHITE); ctext(d, 800, "pode mudar!", F(84, "Black"), GOLD)
+        cola(im, card, W / 2, 300, .34)
         p = .5 + .5 * math.sin(t * 6)
-        bw = 680; by = 950
-        d.rounded_rectangle((W / 2 - bw / 2 - 6 * p, by - 6 * p, W / 2 + bw / 2 + 6 * p, by + 150 + 6 * p), 75, fill=ACC)
-        ctext(d, by + 38, "👉 LINK NA DESCRIÇÃO".replace("👉 ", ""), F(66, "Black"), WHITE)
-        ctext(d, 1160, "Mais achados em", F(50, "SemiBold"), MUTED)
-        ctext(d, 1225, "achadosdolitoral.com.br", F(62, "ExtraBold"), ACC2)
-        ctext(d, 1340, "Sou afiliado do Mercado Livre · preço pode mudar", F(34, "SemiBold"), MUTED)
+        bw = 640; by = 500
+        d.rounded_rectangle((W / 2 - bw / 2 - 5 * p, by - 5 * p, W / 2 + bw / 2 + 5 * p, by + 130 + 5 * p), 65, fill=ACC)
+        ctext(d, by + 32, "LINK NA DESCRIÇÃO", F(62, "Black"), WHITE)
+        a = ease((t - .15) / .35); esc = .85 + .15 * a
+        ctext(d, 730, "Você compraria?", F(int(100 * esc), "Black"), WHITE)
+        f = F(int(100 * esc), "Black"); txt = "Comenta aí"
+        tw = d.textlength(txt, font=f); aw = 70; gap = 30; x0 = W / 2 - (tw + gap + aw) / 2
+        d.text((x0, 860), txt, font=f, fill=GOLD)
+        bob = 10 * math.sin(t * 7); ax = x0 + tw + gap; ay = 878 + bob  # seta para baixo desenhada
+        d.rectangle((ax + aw / 2 - 11, ay, ax + aw / 2 + 11, ay + 50), fill=GOLD)
+        d.polygon([(ax, ay + 45), (ax + aw, ay + 45), (ax + aw / 2, ay + 95)], fill=GOLD)
+        ctext(d, 1110, "Mais achados em", F(46, "SemiBold"), MUTED)
+        ctext(d, 1170, "achadosdolitoral.com.br", F(60, "ExtraBold"), ACC2)
+        ctext(d, 1330, "Sou afiliado do Mercado Livre · preço pode mudar", F(34, "SemiBold"), MUTED)
         return im.convert("RGB")
 
-    cenas = [("c1", 3.0, c1), ("c2", 4.0, c2), ("c3", 1.2 + .7 * len(cfg["detalhes"]) + 2.0, c3), ("c4", 4.5, c4), ("c5", 3.5, c5)]
+    cenas = [("c1", 2.0, c1), ("c2", 2.5, c2), ("c3", 1.0 + .6 * len(cfg["detalhes"]) + .8, c3), ("c4", 3.2, c4), ("c5", 2.5, c5)]
     pasta = saida + "_cenas"; os.makedirs(pasta, exist_ok=True)
     if so_quadros:
         for nome, dur, fn in cenas:
