@@ -1,5 +1,169 @@
 [
  {
+  "nome": "Mini Ventilador Portátil Basike de Mesa Recarregável com Base e LED, Preto",
+  "cat": "Eletrônicos",
+  "preco": 78.99,
+  "de": 112.57,
+  "nota": 4.9,
+  "vendidos": "+10 mil",
+  "img": "857041-MLA99460089888_112025-F.webp",
+  "link": "https://meli.la/2f5x9Q8",
+  "novo": true
+ },
+ {
+  "nome": "Toalha de Microfibra Nabaiji 80x130 Secagem Rápida para Praia e Natação (Loja Oficial Decathlon)",
+  "cat": "Praia",
+  "preco": 49.99,
+  "de": 107.99,
+  "nota": 4.9,
+  "vendidos": "+10 mil",
+  "img": "772727-MLA115256830910_082026-F.webp",
+  "link": "https://meli.la/1rqRWcR",
+  "novo": true
+ },
+ {
+  "nome": "Body Splash Natura Tododia Acerola e Hibisco 60ml",
+  "cat": "Beleza",
+  "preco": 20.4,
+  "de": 40.8,
+  "nota": 4.8,
+  "vendidos": "+10 mil",
+  "img": "715686-MLA84853164797_052025-F.webp",
+  "link": "https://meli.la/1mtGTrz",
+  "novo": true
+ },
+ {
+  "nome": "Carregador de Parede Turbo i2GO USB-C 20W + USB-A 18W Bivolt",
+  "cat": "Eletrônicos",
+  "preco": 59.9,
+  "de": 109.9,
+  "nota": 4.9,
+  "vendidos": "+5 mil",
+  "img": "934011-MLA99989593831_112025-F.webp",
+  "link": "https://meli.la/32GeY4H",
+  "novo": true
+ },
+ {
+  "nome": "Tapete Impermeável Grande 2,10x2m para Praia, Piquenique e Camping",
+  "cat": "Praia",
+  "preco": 58,
+  "de": 89.9,
+  "nota": 4.8,
+  "vendidos": "+1000",
+  "img": "982679-MLA112703853209_062026-F.webp",
+  "link": "https://meli.la/2Zvbx5v",
+  "novo": true
+ },
+ {
+  "nome": "Bicicleta Elétrica S9 Turbo Bikes 750W Bateria 48V Removível",
+  "cat": "Eletrônicos",
+  "preco": 4601,
+  "de": 6500,
+  "nota": 4.7,
+  "vendidos": "+100",
+  "img": "606234-MLB119488175186_112026-F.webp",
+  "link": "https://meli.la/1vPZiCg",
+  "novo": true
+ },
+ {
+  "nome": "Kit Freaky Muay Thai e Boxe 14oz Preto: Luva + Caneleira + Bandagem + Bucal + Case + Bolsa",
+  "cat": "Luta",
+  "preco": 198.32,
+  "de": 247.9,
+  "nota": 5.0,
+  "vendidos": "+50",
+  "img": "832480-MLB122022284227_112026-F.webp",
+  "link": "https://meli.la/29SY6Ez",
+  "novo": true
+ },
+ {
+  "nome": "Kit 2 Camisas Manga Longa Proteção UV 50+ Way Secagem Rápida (Loja Oficial)",
+  "cat": "Praia",
+  "preco": 65.9,
+  "de": 129.9,
+  "nota": 4.8,
+  "vendidos": "+1000",
+  "img": "827732-MLB94342990829_102025-F.webp",
+  "link": "https://meli.la/1SDu552",
+  "novo": true
+ },
+ {
+  "nome": "Fone Bluetooth Soundcore by Anker P20i 30h de Bateria Resistente à Água (Loja Oficial)",
+  "cat": "Eletrônicos",
+  "preco": 120.0,
+  "de": 299.0,
+  "nota": 4.8,
+  "vendidos": "+50mil",
+  "img": "730568-MLA99983575997_112025-F.webp",
+  "link": "https://meli.la/2BdxsAU",
+  "novo": true
+ },
+ {
+  "nome": "Protetor Solar NIVEA SUN Protect & Bronze FPS 30 125ml Corpo e Rosto (Loja Oficial)",
+  "cat": "Beleza",
+  "preco": 42.12,
+  "de": 53.76,
+  "nota": 4.9,
+  "vendidos": "+5mil",
+  "img": "845593-MLA99934523855_112025-F.webp",
+  "link": "https://meli.la/1GVQiW3",
+  "novo": true
+ },
+ {
+  "nome": "Bolsa Térmica 20 Litros Bubag! Preta para Alimentos e Bebidas (Loja Oficial)",
+  "cat": "Praia",
+  "preco": 64.19,
+  "de": 78.9,
+  "nota": 4.9,
+  "vendidos": "+5mil",
+  "img": "829901-MLA111285347763_052026-F.webp",
+  "link": "https://meli.la/1jtxHC4",
+  "novo": true
+ },
+ {
+  "nome": "Pano Microfibra de Chão Flash Limp 60x80cm com Furo para Rodo (Loja Oficial)",
+  "cat": "Limpeza",
+  "preco": 41.9,
+  "nota": 4.9,
+  "vendidos": "+1000",
+  "img": "775311-MLA107890078772_032026-F.webp",
+  "link": "https://meli.la/1EKkgWA",
+  "novo": true
+ },
+ {
+  "nome": "Aparador de Chute Four Masters Fight para Muay Thai e Boxe",
+  "cat": "Luta",
+  "preco": 78,
+  "nota": 4.7,
+  "vendidos": "+1000",
+  "img": "895786-MLA99987145941_112025-F.webp",
+  "link": "https://meli.la/1aqoRKs",
+  "novo": true
+ },
+ {
+  "nome": "Headphone Bluetooth i2GO Bass 550 ANC Cancelamento de Ruído 33h de Bateria (Loja Oficial)",
+  "cat": "Eletrônicos",
+  "preco": 129.9,
+  "de": 299.9,
+  "nota": 4.8,
+  "vendidos": "+100",
+  "img": "865485-MLA99982359281_112025-F.webp",
+  "link": "https://meli.la/1Hc2Qyn",
+  "novo": true
+ },
+ {
+  "nome": "Pré-treino Insanity 300g Growth Supplements Frutas Vermelhas (Loja Oficial)",
+  "cat": "Suplementos",
+  "preco": 91.91,
+  "de": 139.9,
+  "pix": true,
+  "nota": 4.7,
+  "vendidos": "+10mil",
+  "img": "793575-MLA98780148661_112025-F.webp",
+  "link": "https://meli.la/2vhMvmP",
+  "novo": true
+ },
+ {
   "nome": "Whey Protein Concentrado Growth Supplements 1kg Sabor Morango (Loja Oficial)",
   "cat": "Suplementos",
   "preco": 189.9,
@@ -7,8 +171,7 @@
   "nota": 4.9,
   "vendidos": "+50mil",
   "img": "691940-MLA98296888734_112025-O.webp",
-  "link": "https://meli.la/23cqk1Y",
-  "novo": true
+  "link": "https://meli.la/23cqk1Y"
  },
  {
   "nome": "Kit Frescobol Bonas Profissional de Madeira com 2 Raquetes e 4 Bolinhas (Loja Oficial)",
@@ -18,8 +181,7 @@
   "nota": 4.7,
   "vendidos": "+5mil",
   "img": "928737-MLA99937580055_112025-F.webp",
-  "link": "https://meli.la/1Lok2XA",
-  "novo": true
+  "link": "https://meli.la/1Lok2XA"
  },
  {
   "nome": "Kit 10 Potes Herméticos de Vidro Zelvi 640ml Tampa 4 Travas",
@@ -29,8 +191,7 @@
   "nota": 4.9,
   "vendidos": "+5mil",
   "img": "989072-MLA116501133674_092026-F.webp",
-  "link": "https://meli.la/281P3xo",
-  "novo": true
+  "link": "https://meli.la/281P3xo"
  },
  {
   "nome": "Short Muay Thai Infantil Strike Boxing (Loja Oficial) Menino e Menina",
@@ -40,8 +201,7 @@
   "nota": 4.6,
   "vendidos": "+1000",
   "img": "938505-MLB121032013275_112026-F-short-muay-thai-bermuda-infantil-menino-menina-calcao-luta.webp",
-  "link": "https://meli.la/1dXmGAX",
-  "novo": true
+  "link": "https://meli.la/1dXmGAX"
  },
  {
   "nome": "Bomba de Ar Portátil Verunto VER-B15 com Tela Digital para Bike Elétrica, Moto e Carro",
@@ -51,8 +211,7 @@
   "nota": 4.8,
   "vendidos": "+10mil",
   "img": "842487-MLA120158163710_112026-F.webp",
-  "link": "https://meli.la/2ndUwSQ",
-  "novo": true
+  "link": "https://meli.la/2ndUwSQ"
  },
  {
   "nome": "Creatina Monohidratada Growth Supplements 250g Sem Sabor (Loja Oficial)",
@@ -62,8 +221,7 @@
   "nota": 4.9,
   "vendidos": "+1M",
   "img": "662415-MLA97812910758_112025-F.webp",
-  "link": "https://meli.la/2VnqXQE",
-  "novo": true
+  "link": "https://meli.la/2VnqXQE"
  },
  {
   "nome": "Multivitamínico Growth Supplements 120 Cápsulas (Loja Oficial)",
@@ -73,8 +231,7 @@
   "nota": 4.9,
   "vendidos": "+250mil",
   "img": "723031-MLA98380453196_112025-F.webp",
-  "link": "https://meli.la/2xArWqP",
-  "novo": true
+  "link": "https://meli.la/2xArWqP"
  },
  {
   "nome": "Kit Completo Harpia Muay Thai Vermelho: Luva + Caneleira + Bandagem + Bucal + Bolsa",
@@ -83,8 +240,7 @@
   "nota": 4.7,
   "vendidos": "+500",
   "img": "956690-MLB114251651846_082026-V-kit-completo-harpia-luva-boxe-muay-thai-caneleira-b-b.webp",
-  "link": "https://meli.la/1kadbv2",
-  "novo": true
+  "link": "https://meli.la/1kadbv2"
  },
  {
   "nome": "Fogão 4 Bocas Atlas Coliseum Plus Preto Mesa de Inox Forno 50L",
