@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Onde ficar em Ubatuba | Achados do Litoral</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: faixa de topo com busca, chips de categoria, grade de produtos que vira 2 colunas no celular */
+:root{
+  --bg:#F3F6F6; --surface:#FFFFFF; --ink:#13232B; --muted:#5B6B72; --line:#DCE4E5;
+  --accent:#0B7A75; --accent-ink:#FFFFFF; --deal:#E2553D; --tile:#E4EFEE;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1719; --surface:#152225; --ink:#E8F0F0; --muted:#93A6AA; --line:#24363A;
+  --accent:#3DB8B0; --accent-ink:#06201F; --deal:#FF7A62; --tile:#1B2D30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1719; --surface:#152225; --ink:#E8F0F0; --muted:#93A6AA; --line:#24363A;
+  --accent:#3DB8B0; --accent-ink:#06201F; --deal:#FF7A62; --tile:#1B2D30; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.bar{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.logo i svg{width:18px;height:18px;stroke:var(--accent-ink)}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+.search svg{width:18px;height:18px;stroke:var(--muted);flex:none}
+.search input{border:0;background:transparent;font:inherit;color:var(--ink);width:100%;outline:none}
+.search:focus-within{border-color:var(--accent)}
+
+.hero{padding-block:28px 8px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance;max-width:20ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);margin:0;max-width:60ch}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:20px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.buy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+section{padding-block:20px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-head h2{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.015em;margin:0}
+.sec-head span{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+@media (max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.thumb{aspect-ratio:1/1;max-width:100%;background:var(--tile);display:grid;place-items:center;position:relative}
+.thumb svg{width:42%;height:42%;stroke:var(--accent);stroke-width:1.4;fill:none}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.rank{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);font:700 12px var(--body);padding:3px 8px;border-radius:6px}
+.off{position:absolute;top:8px;right:8px;background:var(--deal);color:#fff;font:700 12px var(--body);padding:3px 8px;border-radius:6px}
+.info{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.name{font-weight:600;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.old{color:var(--muted);text-decoration:line-through;font-size:13px;font-variant-numeric:tabular-nums}
+.price{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.price small{font:600 12px var(--body);color:var(--accent);letter-spacing:0}
+.buy{margin-top:auto;display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px;border-radius:10px;margin-top:10px}
+.buy:hover{filter:brightness(1.08)}
+.empty{color:var(--muted);padding:24px 0}
+
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#25D366;color:#06301A;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.wa svg{width:18px;height:18px;fill:currentColor}
+.wa:hover{filter:brightness(1.05)}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{margin-top:16px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--muted)}
+footer{padding-block:28px 40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:24px}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+
+<style>
+.back{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.region{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.region h3{font-family:var(--display);font-weight:800;font-size:19px;margin:0 0 4px}
+.region p{margin:0;color:var(--muted);font-size:14px}
+.cupom{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:18px}
+.cupom b{font-family:var(--display);font-size:24px;letter-spacing:.04em;color:var(--accent)}
+.partner{background:var(--tile);border-radius:14px;padding:18px}
+.partner h2{font-family:var(--display);font-weight:800;font-size:20px;margin:0 0 6px}
+.partner p{margin:0 0 4px}
+</style>
+<header><div class="wrap bar">
+  <a href="/" style="color:inherit;text-decoration:none"><div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-4 6-4 9 0s6 4 9 0"/><path d="M3 9c3-4 6-4 9 0s6 4 9 0"/></svg></i>Achados do Litoral</div></a>
+  <a class="back" href="/">← Ver os achados</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Onde ficar em <em>Ubatuba</em></h1>
+    <p>Pousadas e chalés do Litoral Norte indicados por quem mora aqui, na Maranduba. Você reserva direto com a pousada, sem taxa de site de reserva, e ainda usa o cupom do Achados.</p>
+  </div>
+
+  <section>
+    <div class="cupom">Use o cupom <b>ACHADOS</b> ao reservar com as pousadas parceiras.<br><span style="color:var(--muted);font-size:13px">As primeiras pousadas parceiras entram nesta página em breve.</span></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Escolha a região</h2></div>
+    <div class="regions">
+      <div class="region"><h3>Maranduba e Sapê</h3><p>Sul de Ubatuba, praia movimentada no verão, com mercado, quiosques e muita opção de chalé para família.</p></div>
+      <div class="region"><h3>Lagoinha</h3><p>Mais tranquila, cercada de mata e com mar calmo. Boa para descansar e para quem viaja com criança.</p></div>
+      <div class="region"><h3>Praia Grande</h3><p>A praia mais animada da cidade, perto de restaurantes, bares e do shopping. Boa para quem quer sair à noite.</p></div>
+      <div class="region"><h3>Itaguá e Centro</h3><p>Dá para fazer tudo a pé: aquário, feirinha, restaurantes e saída dos passeios de escuna.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="partner">
+      <h2>Tem pousada ou chalé no Litoral Norte?</h2>
+      <p>Seja parceiro do Achados do Litoral: divulgamos sua pousada aqui e nos nossos vídeos no YouTube, TikTok e Instagram. Sem custo fixo: você só paga uma comissão nas reservas que chegarem com o cupom ACHADOS.</p>
+      <a class="wa" href="https://ig.me/m/acha.dosdolitoral" target="_blank" rel="noopener">Falar com o Achados no Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Achados do Litoral · Ubatuba/SP. As reservas são feitas direto com cada pousada; preços e condições são definidos por ela.</div></footer>
+</body></html>
