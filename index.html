@@ -136,7 +136,7 @@ function card(p){
   <div class="info"><span class="cat">${esc(p.cat)}</span><span class="name">${esc(p.nome)}</span>
   ${p.nota?`<span class="meta">★ ${String(p.nota).replace(".",",")}${p.vendidos?` · ${esc(p.vendidos)} vendidos`:""}</span>`:""}
   ${p.de?`<span class="old">${brl(p.de)}</span>`:""}<span class="price">${brl(p.preco)}${p.pix?` <small>no Pix</small>`:""}</span>
-  <a class="buy" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">Ver no Mercado Livre</a></div></article>`;
+  <a class="buy" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">${/tiktok/.test(p.link)?"Ver no TikTok Shop":/shp\.ee|shopee/.test(p.link)?"Ver na Shopee":"Ver no Mercado Livre"}</a></div></article>`;
 }
 document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.dataset.c){t.outerHTML=iconSvg(t.dataset.c)}},true);
 
